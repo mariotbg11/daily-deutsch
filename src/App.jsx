@@ -1,0 +1,86 @@
+const words = [
+  {
+    article: "der",
+    word: "Alltag",
+    meaning: "kehidupan sehari-hari",
+    example: "Mein Alltag ist ruhig.",
+  },
+  {
+    article: "die",
+    word: "Ausbildung",
+    meaning: "pelatihan kerja",
+    example: "Ich möchte eine Ausbildung machen.",
+  },
+  {
+    article: "das",
+    word: "Ziel",
+    meaning: "tujuan",
+    example: "Mein Ziel ist klar.",
+  },
+  {
+    article: "der",
+    word: "Mut",
+    meaning: "keberanian",
+    example: "Ich habe Mut.",
+  },
+  {
+    article: "die",
+    word: "Zukunft",
+    meaning: "masa depan",
+    example: "Ich denke an meine Zukunft.",
+  },
+  {
+    article: "der",
+    word: "Heiligabend",
+    meaning: "malam Natal",
+    example: "Heute ist Heiligabend.",
+  },
+  {
+    article: "der",
+    word: "Weihnachtsbaum",
+    meaning: "pohon Natal",
+    example: "Der Weihnachtsbaum steht im Wohnzimmer.",
+  },
+  {
+    article: "das",
+    word: "Geschenk",
+    meaning: "hadiah",
+    example: "Ich habe ein kleines Geschenk für dich.",
+  },
+  {
+    article: "die",
+    word: "Kerze",
+    meaning: "lilin",
+    example: "Die Kerze brennt ruhig.",
+  },
+  {
+    article: "der",
+    word: "Wunsch",
+    meaning: "harapan",
+    example: "Ich habe einen Wunsch für das neue Jahr.",
+  },
+];
+
+function App() {
+  return (
+    <main>
+      <h1>Daily Deutsch</h1>
+      <p>Kata-kata Jerman dari les hari ini</p>
+
+      <ul>
+        {words.map((item) => (
+          <li key={item.word}>
+            <strong>
+              {item.article} {item.word}
+            </strong>{" "}
+            = {item.meaning}
+            <br />
+            <em>{item.example}</em>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+export default App;
