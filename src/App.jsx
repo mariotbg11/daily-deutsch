@@ -68,7 +68,7 @@ function App() {
     <main className="page">
       <header className="header">
         <h1>Daily Deutsch</h1>
-        <p>Wortschatz harian · Level A2 · {words.length} kata terkumpul</p>
+        <p>Wortschatz harian: {words.length} kata terkumpul</p>
       </header>
 
       <section className="grid">
