@@ -1,16 +1,42 @@
-# React + Vite
+# Daily Deutsch
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React app I am building while learning German, one tiny session at a time.
 
-Currently, two official plugins are available:
+I am an Indonesian learner working through level A2. Each session I add a few
+words from my lessons, so the app grows together with my vocabulary instead of
+being finished in one sitting.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it does
 
-## React Compiler
+- Shows German words with their article (der / die / das)
+- Indonesian meaning for every word
+- A short example sentence for every word
+- Currently 10 words, including a small Christmas set
+  (Heiligabend, Weihnachtsbaum, Geschenk, Kerze, Wunsch)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the ESLint configuration
+- React
+- Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run it locally
+
+```
+npm install
+npm run dev
+```
+
+Then open the local address Vite prints in your browser.
+
+## Roadmap
+
+- [ ] Add a form to enter new words from my lessons
+- [ ] Search and filter by article
+- [ ] A small quiz mode to practise the words
+- [ ] Save words in localStorage
+
+## Why this project
+
+I studied Informatik and I am returning to coding after a break, while
+preparing for an Ausbildung in Germany. This repo is my practice ground:
+small, honest progress, committed as it happens.
