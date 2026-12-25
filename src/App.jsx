@@ -1,3 +1,5 @@
+import "./App.css";
+
 const words = [
   {
     article: "der",
@@ -63,22 +65,26 @@ const words = [
 
 function App() {
   return (
-    <main>
-      <h1>Daily Deutsch</h1>
-      <p>Kata-kata Jerman dari les hari ini</p>
+    <main className="page">
+      <header className="header">
+        <h1>Daily Deutsch</h1>
+        <p>Wortschatz harian · Level A2 · {words.length} kata terkumpul</p>
+      </header>
 
-      <ul>
+      <section className="grid">
         {words.map((item) => (
-          <li key={item.word}>
-            <strong>
+          <article className="card" key={item.word}>
+            <span className={`badge badge-${item.article}`}>
+              {item.article}
+            </span>
+            <h2>
               {item.article} {item.word}
-            </strong>{" "}
-            = {item.meaning}
-            <br />
-            <em>{item.example}</em>
-          </li>
+            </h2>
+            <p className="meaning">{item.meaning}</p>
+            <p className="example">{item.example}</p>
+          </article>
         ))}
-      </ul>
+      </section>
     </main>
   );
 }
