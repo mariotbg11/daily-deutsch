@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./App.css";
 
 const words = [
@@ -63,7 +64,16 @@ const words = [
   },
 ];
 
+const filters = ["Semua", "der", "die", "das"];
+
 function App() {
+  const [filter, setFilter] = useState("Semua");
+
+  const visibleWords =
+    filter === "Semua"
+      ? words
+      : words.filter((item) => item.article === filter);
+
   return (
     <main className="page">
       <header className="header">
@@ -71,8 +81,20 @@ function App() {
         <p>Wortschatz harian: {words.length} kata terkumpul</p>
       </header>
 
+      <div className="filters">
+        {filters.map((name) => (
+          <button
+            key={name}
+            className={`filter-btn filter-${name} ${filter === name ? "active" : ""}`}
+            onClick={() => setFilter(name)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+
       <section className="grid">
-        {words.map((item) => (
+        {visibleWords.map((item) => (
           <article className="card" key={item.word}>
             <span className={`badge badge-${item.article}`}>
               {item.article}

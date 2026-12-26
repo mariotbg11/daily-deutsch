@@ -73,3 +73,49 @@
   background: #d9edd8;
   color: #2c6b34;
 }
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  border: 1px solid #d8c9a8;
+  background: #fffdf7;
+  color: #43536e;
+  padding: 8px 22px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  border-color: #b49b62;
+}
+
+.filter-Semua.active {
+  background: #16233f;
+  border-color: #16233f;
+  color: #ffffff;
+}
+
+.filter-der.active {
+  background: #d7e6fb;
+  border-color: #1d4f9c;
+  color: #1d4f9c;
+}
+
+.filter-die.active {
+  background: #fbdfe3;
+  border-color: #a12b40;
+  color: #a12b40;
+}
+
+.filter-das.active {
+  background: #d9edd8;
+  border-color: #2c6b34;
+  color: #2c6b34;
+}
