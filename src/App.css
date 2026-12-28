@@ -119,3 +119,43 @@
   border-color: #2c6b34;
   color: #2c6b34;
 }
+
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 20px auto 4px;
+  max-width: 960px;
+}
+
+.add-form select,
+.add-form input {
+  font: inherit;
+  padding: 9px 12px;
+  border: 1px solid #e3d5b8;
+  border-radius: 10px;
+  background: #fffdf6;
+  color: #1e2a4a;
+  outline: none;
+}
+
+.add-form input:focus,
+.add-form select:focus {
+  border-color: #1e2a4a;
+}
+
+.add-form button {
+  font: inherit;
+  font-weight: 600;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #1e2a4a;
+  color: #faf3e3;
+  cursor: pointer;
+}
+
+.add-form button:hover {
+  opacity: 0.88;
+}

@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 
-const words = [
+const initialWords = [
   {
     article: "der",
     word: "Alltag",
@@ -67,12 +67,35 @@ const words = [
 const filters = ["Semua", "der", "die", "das"];
 
 function App() {
+  const [words, setWords] = useState(() => {
+    const saved = localStorage.getItem("daily-deutsch-words");
+    return saved ? JSON.parse(saved) : initialWords;
+  });
+
+  const [form, setForm] = useState({
+    article: "der",
+    word: "",
+    meaning: "",
+    example: "",
+  });
   const [filter, setFilter] = useState("Semua");
+
+  useEffect(() => {
+    localStorage.setItem("daily-deutsch-words", JSON.stringify(words));
+  }, [words]);
 
   const visibleWords =
     filter === "Semua"
       ? words
       : words.filter((item) => item.article === filter);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!form.word.trim() || !form.meaning.trim()) return;
+    setWords([form, ...words]);
+    setForm({ article: "der", word: "", meaning: "", example: "" });
+    setFilter("Semua");
+  }
 
   return (
     <main className="page">
@@ -80,6 +103,33 @@ function App() {
         <h1>Daily Deutsch</h1>
         <p>Wortschatz harian: {words.length} kata terkumpul</p>
       </header>
+
+      <form className="add-form" onSubmit={handleSubmit}>
+        <select
+          value={form.article}
+          onChange={(e) => setForm({ ...form, article: e.target.value })}
+        >
+          <option value="der">der</option>
+          <option value="die">die</option>
+          <option value="das">das</option>
+        </select>
+        <input
+          placeholder="Kata Jerman, mis. Fortschritt"
+          value={form.word}
+          onChange={(e) => setForm({ ...form, word: e.target.value })}
+        />
+        <input
+          placeholder="Arti Indonesia"
+          value={form.meaning}
+          onChange={(e) => setForm({ ...form, meaning: e.target.value })}
+        />
+        <input
+          placeholder="Contoh kalimat (boleh kosong)"
+          value={form.example}
+          onChange={(e) => setForm({ ...form, example: e.target.value })}
+        />
+        <button type="submit">+ Tambah kata</button>
+      </form>
 
       <div className="filters">
         {filters.map((name) => (
@@ -94,16 +144,14 @@ function App() {
       </div>
 
       <section className="grid">
-        {visibleWords.map((item) => (
-          <article className="card" key={item.word}>
+        {visibleWords.map((item, index) => (
+          <article className="card" key={`${item.word}-${index}`}>
             <span className={`badge badge-${item.article}`}>
               {item.article}
             </span>
-            <h2>
-              {item.article} {item.word}
-            </h2>
+            <h2>{item.word}</h2>
             <p className="meaning">{item.meaning}</p>
-            <p className="example">{item.example}</p>
+            {item.example && <p className="example">“{item.example}”</p>}
           </article>
         ))}
       </section>
