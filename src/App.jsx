@@ -79,15 +79,19 @@ function App() {
     example: "",
   });
   const [filter, setFilter] = useState("Semua");
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     localStorage.setItem("daily-deutsch-words", JSON.stringify(words));
   }, [words]);
 
-  const visibleWords =
-    filter === "Semua"
-      ? words
-      : words.filter((item) => item.article === filter);
+  const visibleWords = words
+    .filter((item) => filter === "Semua" || item.article === filter)
+    .filter((item) =>
+      (item.word + " " + item.meaning)
+        .toLowerCase()
+        .includes(search.toLowerCase()),
+    );
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -130,6 +134,14 @@ function App() {
         />
         <button type="submit">+ Tambah kata</button>
       </form>
+
+      <div className="search-box">
+        <input
+          placeholder="Cari kata atau arti, mis. Buch atau buku"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
 
       <div className="filters">
         {filters.map((name) => (
