@@ -101,6 +101,10 @@ function App() {
     setFilter("Semua");
   }
 
+  function handleDelete(itemToDelete) {
+    setWords(words.filter((item) => item !== itemToDelete));
+  }
+
   return (
     <main className="page">
       <header className="header">
@@ -158,6 +162,13 @@ function App() {
       <section className="grid">
         {visibleWords.map((item, index) => (
           <article className="card" key={`${item.word}-${index}`}>
+            <button
+              className="delete-btn"
+              onClick={() => handleDelete(item)}
+              title="Hapus kata ini"
+            >
+              ×
+            </button>
             <span className={`badge badge-${item.article}`}>
               {item.article}
             </span>
